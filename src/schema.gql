@@ -1,0 +1,91 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  projects: [Project!]!
+  applications: [Application!]!
+}
+
+enum UserRole {
+  CLIENT
+  FREELANCER
+}
+
+type Project {
+  id: ID!
+  title: String!
+  description: String!
+  budget: Float!
+  status: ProjectStatus!
+  client: User!
+  applications: [Application!]!
+}
+
+enum ProjectStatus {
+  OPEN
+  COMPLETED
+}
+
+type Application {
+  id: ID!
+  freelancer: User!
+  project: Project!
+  coverLetter: String!
+  status: ApplicationStatus!
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+type Review {
+  id: ID!
+  reviewer: User!
+  reviewee: User!
+  rating: Int!
+  comment: String
+}
+
+type Query {
+  user(id: ID!): User!
+  project(id: ID!): Project!
+  projects(filter: ProjectFilterInput): [Project!]!
+  reviewsForUser(userId: ID!): [Review!]!
+}
+
+input ProjectFilterInput {
+  minBudget: Float
+  maxBudget: Float
+  keyword: String
+}
+
+type Mutation {
+  createProject(input: CreateProjectInput!): Project!
+  applyForProject(input: ApplyProjectInput!): Application!
+  decideApplication(applicationId: ID!, status: ApplicationStatus!): Application!
+  submitReview(input: SubmitReviewInput!): Review!
+}
+
+input CreateProjectInput {
+  title: String!
+  description: String!
+  budget: Float!
+}
+
+input ApplyProjectInput {
+  projectId: ID!
+  coverLetter: String!
+}
+
+input SubmitReviewInput {
+  revieweeId: ID!
+  rating: Int!
+  comment: String
+}
